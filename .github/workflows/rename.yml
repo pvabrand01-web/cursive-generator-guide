@@ -1,0 +1,15 @@
+name: Rename header
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git mv -f media-generation-2026-12-15-github-cursive-gene-0-9a95bad2-5d76-4eb1-8943-91d8a8478fc6.png header.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rename header image to header.png"
+          git push
